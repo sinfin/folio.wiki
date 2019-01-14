@@ -41,3 +41,28 @@ Folio::Console::BaseController.class_eval do
     end
 end
 ```
+
+### Add attribute translation
+
+```yml
+# config/locales/activerecord.cs.yml
+
+---
+cs:
+  activerecord:
+    attributes:
+      folio/site:
+        catalogue_placement: Katalog
+```
+
+### Add the form field to view
+
+Use the `react_picker` helper.
+
+```slim
+/ app/views/folio/console/sites/_additional_form_fields.slim
+
+= react_picker f, :catalogue_placement, \
+                  file_type: 'Folio::Document', \
+                  title: Folio::Site.human_attribute_name(:catalogue_placement)
+```
