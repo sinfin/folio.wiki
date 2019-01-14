@@ -1,8 +1,6 @@
-## Single document placement
-
 Let's create a catalogue placement for `Folio::Site` in `MyProject`.
 
-### Create a model
+## Create a model
 
 ```ruby
 # app/models/my_project/catalogue_placement.rb
@@ -12,7 +10,7 @@ class MyProject::CataloguePlacement < Folio::FilePlacement::Base
 end
 ```
 
-### Create/modify a site decorator
+## Create/modify a site decorator
 
 ```ruby
 # app/decorators/models/folio/site_decorator.rb
@@ -26,7 +24,7 @@ end
 
 `has_one_placement` creates two relations - `has_one :catalogue_placement` and `has_one :catalogue, through: :catalogue_placement`
 
-### Add the key to console base controller decorator
+## Add the key to console base controller decorator
 
 ```ruby
 # app/decorators/controllers/folio/console/base_controller_decorator.rb
@@ -42,7 +40,7 @@ Folio::Console::BaseController.class_eval do
 end
 ```
 
-### Add attribute translation
+## Add attribute translation
 
 ```yml
 # config/locales/activerecord.cs.yml
@@ -55,7 +53,7 @@ cs:
         catalogue_placement: Katalog
 ```
 
-### Add the form field to view
+## Add the form field to view
 
 Use the `react_picker` helper.
 
