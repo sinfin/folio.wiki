@@ -2,6 +2,8 @@ Let's create a catalogue placement for `Folio::Site` in `MyProject`.
 
 ## Create a model
 
+Use `folio_image_placement` for `Folio::Image` placements and `folio_document_placement` for `Folio::Document` placements.
+
 ```ruby
 # app/models/my_project/catalogue_placement.rb
 
