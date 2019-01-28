@@ -15,3 +15,7 @@ modify in an initializer
 ## `folio_console_locale`
 
 `:cs`
+
+## `folio_console_dashboard_redirect`
+
+`:console_nodes_path` default console path
