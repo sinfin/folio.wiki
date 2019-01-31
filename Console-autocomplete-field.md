@@ -1,8 +1,16 @@
+Plucks all distinct values for attribute:
+
 ```
-= f.input :superhero, as: :autocomplete, collection: ['Batman', 'Spider-Man']
+= f.input :superhero, autocomplete: true
 ```
 
-If using traco and `translated_inputs`, simply add `autocomplete: true`:
+You can pass your own collection:
+
+```
+= f.input :superhero, autocomplete: ['Batman', 'Spider-Man']
+```
+
+Works with traco and `translated_inputs`:
 
 ```
 == translated_inputs f, :technique, autocomplete: true
