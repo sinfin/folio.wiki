@@ -13,3 +13,5 @@ scope '/:locale', locale: /en/ do
   resources :pages, only: [:show], path: ''
 end
 ```
+
+Replace `nested_page_path(page)` with `url_for(page)`.
