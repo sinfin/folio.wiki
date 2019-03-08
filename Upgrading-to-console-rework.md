@@ -2,6 +2,8 @@
 
 Replace all occurances of `Folio::Node` (and `Folio::Category`, `Folio::NodeTranslation`) with `Folio::Page`.
 
+Don't forget to check for model/controller decorators.
+
 ## Update routes
 
 If not using ancestry, use
