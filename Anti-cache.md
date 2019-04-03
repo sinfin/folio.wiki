@@ -28,7 +28,7 @@ scope '/:locale', locale: /#{I18n.available_locales.join('|')}/ do
 end
 ```
 
-Add anti cache controller if updating older project (done by the install generator) and specify what's done for specific cell name:
+Add anti cache controller if updating older project (done by the install generator) and specify what's done for specific cell names:
 
 ```ruby
 # app/controllers/anti_cache_controller.rb
