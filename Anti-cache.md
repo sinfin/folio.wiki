@@ -71,5 +71,8 @@ ul data-anti-cache=anti_cache_path('my_project/layout/menu', locale: I18n.locale
 
   li
     a href=cart_path data-anti-cache-item="2"
-      ' cart - #{current_cart.item_count}
+      - unless options[:page_being_cached]
+        ' cart - #{current_cart.item_count}
 ```
+
+You can use `@page_being_cached` instance variable to render the cells in a "default" state when the page is being cached (i.e. don't use an actual count for the cart icon).
