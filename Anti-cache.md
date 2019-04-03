@@ -2,7 +2,7 @@ Anti cache keeps parts of cached pages fresh.
 
 ## Example - cart and user icon in a menu cell
 
-add JS
+Add JS
 
 ```javascript
 // app/assets/javascripts/application.js
@@ -10,7 +10,7 @@ add JS
 //= require folio/anti-cache
 ```
 
-add CSS
+Add CSS
 
 ```sass
 // app/assets/stylesheets/application.sass
