@@ -51,7 +51,7 @@ class AntiCacheController < ApplicationController
 end
 ```
 
-Use `[data-anti-cache]` on the root element of the cell. Add indiviudal `[data-anti-cache-item]` on the items you wish to swap (and have blurred while loading).
+Use `[data-anti-cache]` on the root element of the cell. Add indiviudal `[data-anti-cache-item]` on the items you wish to swap. To blur the stale elements, add the `folio-anti-cache-blurred` class name.
 
 ```slim
 / app/cells/my_project/layout/menu/show.slim
@@ -66,11 +66,11 @@ ul data-anti-cache=anti_cache_path('my_project/layout/menu', locale: I18n.locale
       ' Other
 
   li
-    a href=user_path data-anti-cache-item="1"
+    a href=user_path data-anti-cache-item="1" class="folio-anti-cache-blurred"
       = user.name
 
   li
-    a href=cart_path data-anti-cache-item="2"
+    a href=cart_path data-anti-cache-item="2" class="folio-anti-cache-blurred"
       - unless options[:page_being_cached]
         ' cart - #{current_cart.item_count}
 ```
