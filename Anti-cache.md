@@ -1,4 +1,4 @@
-Anti cache keeps parts of cached pages fresh.
+Anti cache keeps parts of cached pages fresh. Uses `localStorage` and AJAX.
 
 ## Example - cart and user icon in a menu cell
 
