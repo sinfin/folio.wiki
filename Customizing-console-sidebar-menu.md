@@ -18,18 +18,6 @@ Rails.application.`config.folio_console_sidebar_prepended_link_class_names = %w[
 ]
 ```
 
-## Prepend menu links
-
-Use `Rails.application.config.folio_console_sidebar_prepended_link_class_names`, preferably in an initializer.
-
-```ruby
-# config/initializers/folio.rb
-
-Rails.application.config.folio_console_sidebar_prepended_link_class_names = %w[
-  MyProject::Model
-]
-```
-
 ## Append menu links (before site configuration link)
 
 Use `Rails.application.config.folio_console_sidebar_appended_link_class_names`, preferably in an initializer.
@@ -42,7 +30,7 @@ Rails.application.config.folio_console_sidebar_appended_link_class_names = %w[
 ]
 ```
 
-## Instert menu links after the "Pages" link
+## Insert menu links after the "Pages" link
 
 Use `Rails.application.config.folio_console_sidebar_runner_up_link_class_names`, preferably in an initializer.
 
