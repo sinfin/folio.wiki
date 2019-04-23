@@ -13,7 +13,7 @@ Use `Rails.application.config.folio_console_sidebar_prepended_link_class_names`,
 ```ruby
 # config/initializers/folio.rb
 
-Rails.application.`config.folio_console_sidebar_prepended_link_class_names = %w[
+Rails.application.config.folio_console_sidebar_prepended_link_class_names = %w[
   MyProject::Model
 ]
 ```
