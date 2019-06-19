@@ -59,6 +59,14 @@ Update `whenever_roles` in deploy config
 set :whenever_roles, [:app, :cron]
 ```
 
+Set server names
+
+```ruby
+# config/initializers/folio.rb
+
+Rails.application.config.folio_server_names = %w[my.app.server my.worker.server]
+```
+
 Don't forget to override `self.clears_page_cache_on_save?` on relevant models
 
 ```ruby
