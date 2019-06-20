@@ -1,7 +1,7 @@
 Use `Folio::Console::FormsHelper` or include it into your cell.
 
 ```
-togglable_fields(simple_form_f_object, boolean_attr_key
+togglable_fields(simple_form_f_object, boolean_attr_key)
 ```
 
 ## Simple usage
