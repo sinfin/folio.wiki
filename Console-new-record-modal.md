@@ -1,7 +1,7 @@
 Add an "Add record" button under an association input.
 
 ```slim
-= f.input :user, collection: MyProject::User.collection_for_select
+= f.association :user, collection: MyProject::User.collection_for_select
 = new_record_modal_toggle(MyProject::User, label: t('.add_user'))
 
 ...
