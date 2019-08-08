@@ -8,9 +8,14 @@
 STRUCTURE = {
   cover: true,
   title: :string,
+  content: :redactor,
   model: %w[Folio::Page]
 }
+```
 
+becomes
+
+```ruby
 # after
 ATTACHMENTS = %i[
   cover
@@ -18,6 +23,7 @@ ATTACHMENTS = %i[
 
 STRUCTURE = {
   title: :string,
+  content: :richtext,
 }
 
 ASSOCIATIONS = {
