@@ -21,6 +21,8 @@ Update test environment
 config.cache_classes = false
 ```
 
+**Remove all references to autoloaded paths from initializers!** Do not i.e. set values based on `folio::Site.instance`, as it breaks zeitwerk autoloading.
+
 Rename decorators to overrides and add setup to `application.rb` to work with zeitwerk.
 
 ```sh
