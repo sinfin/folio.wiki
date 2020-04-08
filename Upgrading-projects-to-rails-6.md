@@ -21,7 +21,13 @@ Update test environment
 config.cache_classes = false
 ```
 
-Rename decorators to overrides and add setup to `application.rb`
+Rename decorators to overrides and add setup to `application.rb` to work with zeitwerk.
+
+```sh
+cd root_of_the_project || exit 1
+mv app/decorators app/overrides
+for f in app/overrides/**/*_decorator.rb; do newname="${f/_decorator.rb/_override.rb}"; mv $f $newname; done
+```
 
 ```ruby
 # config/application.rb
