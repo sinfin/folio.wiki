@@ -32,11 +32,17 @@ for f in app/overrides/**/*_decorator.rb; do newname="${f/_decorator.rb/_overrid
 ```ruby
 # config/application.rb
 
-overrides = "#{Rails.root}/app/overrides"
-Rails.autoloaders.main.ignore(overrides)
-config.to_prepare do
-  Dir.glob("#{overrides}/**/*_override.rb").each do |override|
-    load override
+#...
+module Dummy
+  class Application < Rails::Application
+    #...
+    overrides = "#{Rails.root}/app/overrides"
+    Rails.autoloaders.main.ignore(overrides)
+    config.to_prepare do
+      Dir.glob("#{overrides}/**/*_override.rb").each do |override|
+        load override
+      end
+    end
   end
 end
 ```
