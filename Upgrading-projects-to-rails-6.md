@@ -37,6 +37,8 @@ for f in app/overrides/**/*_decorator.rb; do newname="${f/_decorator.rb/_overrid
 #...
 module Dummy
   class Application < Rails::Application
+    #..
+    config.load_defaults 6.0
     #...
     overrides = "#{Rails.root}/app/overrides"
     Rails.autoloaders.main.ignore(overrides)
