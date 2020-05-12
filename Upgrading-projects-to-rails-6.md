@@ -21,7 +21,7 @@ Update test environment
 config.cache_classes = false
 ```
 
-**Remove all references to autoloaded paths from initializers!** Do not i.e. set values based on `folio::Site.instance`, as it breaks zeitwerk autoloading.
+**Remove all references to autoloaded paths from initializers!** Do not i.e. set values based on `Folio::Site.instance`, as it breaks zeitwerk autoloading.
 
 Rename decorators to overrides and add setup to `application.rb` to work with zeitwerk.
 
@@ -40,13 +40,21 @@ module Dummy
     #..
     config.load_defaults 6.0
     #...
-    overrides = "#{Rails.root}/app/overrides"
-    Rails.autoloaders.main.ignore(overrides)
     Rails.autoloaders.main.ignore("#{::Folio::Engine.root}/app/lib/folio/console/simple_form_components")
     Rails.autoloaders.main.ignore("#{::Folio::Engine.root}/app/lib/folio/console/simple_form_inputs")
+
+    overrides = [
+      Folio::Engine.root.join('app/overrides').to_s,
+      Rails.root.join('app/overrides').to_s,
+    ]
+
+    overrides.each { |override| Rails.autoloaders.main.ignore(override) }
+
     config.to_prepare do
-      Dir.glob("#{overrides}/**/*_override.rb").each do |override|
-        load override
+      overrides.each do |override|
+        Dir.glob("#{override}/**/*_override.rb").each do |file|
+          load file
+        end
       end
 
       Dir.glob("#{::Folio::Engine.root}/app/lib/folio/console/simple_form*/**.rb").each do |sf|
