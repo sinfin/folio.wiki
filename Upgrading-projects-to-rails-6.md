@@ -65,6 +65,14 @@ module Dummy
 end
 ```
 
+Change `rvm_ruby_version` in `deploy.rb`
+
+```ruby
+# config/deploy.rb
+
+set :rvm_ruby_version, '2.6.6'
+```
+
 Change `TargetRubyVersion` in rubocop config
 
 ```yaml
