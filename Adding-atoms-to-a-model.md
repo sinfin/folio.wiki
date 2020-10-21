@@ -1,16 +1,16 @@
-## Use the `Folio::HasAtoms` concern.
+## Use the `Folio::HasAtoms::Basic` concern.
 
 ```ruby
 # app/models/my_project/product.rb
 
 class MyProject::Product < ApplicationRecord
-  include Folio::HasAtoms
+  include Folio::HasAtoms::Basic
 end
 ```
 
 ## Modify the console controller
 
-Add `atoms_strong_params` and use the `sti_atoms` method.
+Add `atoms_strong_params`.
 
 ```ruby
 # app/controllers/folio/console/my_project/products_controller.rb
@@ -22,12 +22,10 @@ module Folio
     private
 
       def product_params
-        sti_atoms(
-          params.require(:my_project_product)
-                .permit(:title,
-                        :description,
-                        *atoms_strong_params)
-        )
+        params.require(:my_project_product)
+              .permit(:title,
+                      :description,
+                      *atoms_strong_params)
       end
   end
 end
