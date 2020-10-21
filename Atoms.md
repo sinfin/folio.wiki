@@ -55,6 +55,18 @@ Use `STRUCTURE` constant to define atom fields. Valid options:
 
 Instead of a symbol you can also pass an array of values. Such key would be stored as a string and displayed as a select in console.
 
+### Associations
+
+Data is stored-to and read-from a single JSON `associations` column using `method_missing`. Each defined association is stored as a key with a hash of id and base class name `{ id: 'id', type: 'type' }`.
+
+```
+ProjectNamespace::Atom::MyAtom.last.associations
+=> {"product"=>{"id"=>"10", "type"=>"ProjectNamespace::Product"}}
+```
+### Attachments
+
+Which of the placements keys of `Folio::HasAttachments` should be handled in console.
+
 ## Generating atoms
 
 regular atom:
