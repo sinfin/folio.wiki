@@ -34,6 +34,26 @@ class ProjectNamespace::Atom::Foo < Folio::Atom::Base
 end
 ```
 
+### Structure
+
+Data is stored-to and read-from a single JSON `data` column using `method_missing`.
+
+Use `STRUCTURE` constant to define atom fields. Valid options:
+
+| symbol   | decsription |
+| --- | --- |
+| string   | same as psql string |
+| text     | same as psql text |
+| richtext | same as text, but using a richtext editor in console |
+| code     | unescaped HTML used for embeds |
+| integer  | same as psql integer |
+| float    | same as psql float |
+| date     | same as psql float |
+| datetime | same as psql float |
+| color    | string field with a color picker in console |
+| boolean  | same as psql boolean |
+
+Instead of a symbol you can also pass an array of values. Such key would be stored as a string and displayed as a select in console.
 
 ## Generating atoms
 
