@@ -6,6 +6,28 @@ class ProjectNamespace::Model < ApplicationRecord
 end
 ```
 
+## Generating atoms
+
+regular atom:
+
+```
+$ rails g folio:atom foo
+      create  app/models/project_namespace/atom/foo.rb
+      create  app/cells/project_namespace/atom/foo_cell.rb
+      create  app/cells/project_namespace/atom/foo/show.slim
+      create  test/cells/project_namespace/atom/foo_cell_test.rb
+```
+
+molecule-forming atom:
+
+```
+$ rails g folio:molecule person
+      create  app/models/project_namespace/atom/person.rb
+      create  app/cells/project_namespace/molecule/people_cell.rb
+      create  app/cells/project_namespace/molecule/people/show.slim
+      create  test/cells/project_namespace/molecule/people_cell_test.rb
+```
+
 ## Atom definition
 
 Atom models are subclasses of `Folio::Atom::Base`. Each STI variant defines it's view cell and a set of constants that define its structure. Example:
@@ -67,24 +89,10 @@ ProjectNamespace::Atom::MyAtom.last.associations
 
 Which of the placements keys of `Folio::HasAttachments` should be handled in console.
 
-## Generating atoms
+## Atom views
 
-regular atom:
+Atoms are rendered using `Folio::AtomsHelper` via `render_atoms_in_molecules`. Each atom has either a `cell_name` or a `molecule_cell_name` class method defining the name of the cell used for rendering.
 
-```
-$ rails g folio:atom foo
-      create  app/models/project_namespace/atom/foo.rb
-      create  app/cells/project_namespace/atom/foo_cell.rb
-      create  app/cells/project_namespace/atom/foo/show.slim
-      create  test/cells/project_namespace/atom/foo_cell_test.rb
-```
+### Atoms vs Molecules
 
-molecule-forming atom:
-
-```
-$ rails g folio:molecule person
-      create  app/models/project_namespace/atom/person.rb
-      create  app/cells/project_namespace/molecule/people_cell.rb
-      create  app/cells/project_namespace/molecule/people/show.slim
-      create  test/cells/project_namespace/molecule/people_cell_test.rb
-```
+Atoms can be grouped together into molecules for easier rendering of lists. When `molecule_cell_name` is present, all neighbouring atoms (based on `position`) get grouped into an array, which is served to the cell defined in `molecule_cell_name` as `model`. When `cell_name` is present, atom is passed as `model` to the cell.
