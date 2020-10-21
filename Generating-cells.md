@@ -9,6 +9,10 @@ Running via Spring preloader in process 29974
 
 ```
 
-Place custom stylesheets in `app/cells/project_namespace/articles/box/box.sass`, which get gets loaded automatically.
+Place custom stylesheets in `app/cells/project_namespace/articles/box/box.sass`, which get loaded automatically.
 
-Place custom js/coffee in `app/cells/project_namespace/articles/box/box.coffee` and require it in `application.js`  - i.e. `//= require project_namespace/articles/box/box`
+Place custom js/coffee in `app/cells/project_namespace/articles/box/box.coffee` and require it in `application.js`:
+
+```
+//= require project_namespace/articles/box/box
+```
