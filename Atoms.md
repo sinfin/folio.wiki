@@ -70,8 +70,8 @@ Use `STRUCTURE` constant to define atom fields. Valid options:
 | code     | unescaped HTML used for embeds |
 | integer  | same as psql integer |
 | float    | same as psql float |
-| date     | same as psql float |
-| datetime | same as psql float |
+| date     | same as psql date |
+| datetime | same as psql datetime |
 | color    | string field with a color picker in console |
 | boolean  | same as psql boolean |
 
