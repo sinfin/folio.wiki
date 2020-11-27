@@ -1,7 +1,7 @@
 Generate a single view cell.
 
 ```
-$ ralis g folio:cell articles/box
+$ rails g folio:cell articles/box
 Running via Spring preloader in process 29974
       create  app/cells/project_namespace/articles/box_cell.rb
       create  app/cells/project_namespace/articles/box/show.slim
