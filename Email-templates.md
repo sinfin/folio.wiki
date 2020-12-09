@@ -1,0 +1,1 @@
+Email templates allow accounts to edit and customize the text inside of all mailers coded to do so.
