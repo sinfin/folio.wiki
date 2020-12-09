@@ -19,7 +19,7 @@ Email templates are created by programmers and can only be viewed and edited in 
 
 To translate subject/body fields, add more fields for the [traco](https://github.com/barsoom/traco) gem. No more work is needed (except for adding non-cs/en translations to the data file). Example migration:
 
-```
+```ruby
 class AddEmailTemplatesTranslations < ActiveRecord::Migration[6.0]
   def change
     add_column :folio_email_templates, :subject_cs, :string
@@ -33,7 +33,7 @@ end
 
 To add an email template, add/update `data/email_templates_data.yml` in your repository and run the generator. Example format:
 
-```
+```yml
 - mailer: MyProject::OrderMailer
   action: confirmed_notifier
   optional_keywords:
@@ -90,4 +90,21 @@ Skipping existing email template for Devise::Mailer#reset_password_instructions
 Skipping existing email template for Devise::Mailer#invitation_instructions
 Skipping existing email template for Folio::LeadMailer#notification_email
 Skipping existing email template for MyProject::OrderMailer#confirmed_notifier
+```
+
+## Mailer usage
+
+If your mailer inherits from `Folio::ApplicationMailer` or includes the `Folio::MailerEmailTemplates` module, using the templates is as simple as using the `email_template_mail` method and passing data:
+
+```ruby
+class MyProject::UserMailer < Folio::ApllicationMailer
+  def confirmed_notifier(order)
+    email_template_mail(
+      USER_EMAIL: order.user.email,
+      MY_PROJECT_ORDER_PAYMENT_URL: whatever_payment_url(order),
+      ROOT_URL: root_url,
+      DOMAIN: Folio::Site.instance.domain
+    )
+  end
+end
 ```
