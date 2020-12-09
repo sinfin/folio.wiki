@@ -15,9 +15,23 @@ An email template consists of the following fields:
 
 Email templates are created by programmers and can only be viewed and edited in console (create/destroy actions are not implemented).
 
+## Translations
+
+To translate subject/body fields, add more fields for the [traco](https://github.com/barsoom/traco) gem. No more work is needed (except for adding non-cs/en translations to the data file). Example migration:
+
+```
+class AddEmailTemplatesTranslations < ActiveRecord::Migration[6.0]
+  def change
+    add_column :folio_email_templates, :subject_cs, :string
+    add_column :folio_email_templates, :body_html_cs, :text
+    add_column :folio_email_templates, :body_text_cs, :text
+  end
+end
+```
+
 ## Adding email templates
 
-To add an email template, add/update `data/email_templates_data.yml` in your repository. Example format:
+To add an email template, add/update `data/email_templates_data.yml` in your repository and run the generator. Example format:
 
 ```
 - mailer: MyProject::OrderMailer
@@ -52,4 +66,28 @@ To add an email template, add/update `data/email_templates_data.yml` in your rep
     Your order will be dispatched after payment. Pay the order using the following link:
 
     {MY_PROJECT_ORDER_PAYMENT_URL}
+```
+
+## Seeding email templates
+
+Email templates need to be seeded as they are just regular Rails models. To do so, use the generator:
+
+```
+$ rails g folio:email_templates
+Adding email template for Devise::Mailer#reset_password_instructions
+Adding email template for Devise::Mailer#invitation_instructions
+Adding email template for Folio::LeadMailer#notification_email
+Adding email template for MyProject::OrderMailer#confirmed_notifier
+```
+
+The generator reads `data/email_templates_data.yml` from your repository and `lib/generators/folio/email_templates/templates/email_templates_data.yml` from folio.
+
+The generator doesn't overwrite existing records, so you can use it to add new templates as your app grows. As `data/email_templates_data.yml` is read first, you can use it to override folio default templates.
+
+```
+$ rails g folio:email_templates
+Skipping existing email template for Devise::Mailer#reset_password_instructions
+Skipping existing email template for Devise::Mailer#invitation_instructions
+Skipping existing email template for Folio::LeadMailer#notification_email
+Skipping existing email template for MyProject::OrderMailer#confirmed_notifier
 ```
