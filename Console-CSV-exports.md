@@ -8,7 +8,7 @@ class Folio::Console::LeadsController < Folio::Console::BaseController
 end
 ```
 
-Adding it sets `folio_console_controller_handle_csv` controller class method accordingly and updates the default index action. It also adds a CSV button to the index header.
+Adding it sets `folio_console_controller_for_handle_csv` controller class method accordingly and updates the default index action. It also adds a CSV button to the index header.
 
 For the CSV export to work, two methods have to be defined on the corresponding model.
 
