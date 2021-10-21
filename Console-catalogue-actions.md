@@ -1,6 +1,11 @@
 To make catalogue rows selectable via checkboxes whilst adding option to download or export CSV en masse, add `catalogue_collection_actions` option to `folio_console_controller_for`.
 
-So far, `:destroy` and `:csv` are implemented.
+So far, the following are implemented:
+
+- destroy
+- csv
+- discard
+- undiscard
 
 Example usage:
 
