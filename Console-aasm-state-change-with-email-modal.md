@@ -7,7 +7,7 @@ aasm do
   state :submitted, initial: true, color: "red"
   state :processing, color: "yellow"
 
-  states = Aukceaukci::Submission.aasm.states.map(&:name)
+  states = MyRecord.aasm.states.map(&:name)
 
   event :process, email_modal: true do
     transitions to: :processing, from: states.without(:processing)
