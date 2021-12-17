@@ -84,3 +84,7 @@ Example messages:
 ```json
 { "event": "cookieConsent", "level": ["necessary", "analytics", "marketing"] }
 ```
+
+## Reopening the settings modal
+
+Folio listens for `click` on `.f-cookie-consent-link` so feel free to add the class to a menu item / button anywhere in your code to open the cookie consent settings modal upon clicking.
