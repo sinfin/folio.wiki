@@ -28,6 +28,8 @@ $ rails g folio:molecule person
       create  test/cells/project_namespace/molecule/people_cell_test.rb
 ```
 
+Check other folio generators (`rails g`), eg. : `rails g folio:prepared_atom all`.
+
 ## Atom definition
 
 Atom models are subclasses of `Folio::Atom::Base`. Each STI variant defines it's view cell and a set of constants that define its structure. Example:
