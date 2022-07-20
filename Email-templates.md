@@ -70,22 +70,22 @@ To add an email template, add/update `data/email_templates_data.yml` in your rep
 
 ## Seeding email templates
 
-Email templates need to be seeded as they are just regular Rails models. To do so, use the generator:
+Email templates need to be seeded as they are just regular Rails models. To do so, use the `folio:email_templates:idp_seed` rake task:
 
 ```
-$ rails g folio:email_templates
+$ rake folio:email_templates:idp_seed
 Adding email template for Devise::Mailer#reset_password_instructions
 Adding email template for Devise::Mailer#invitation_instructions
 Adding email template for Folio::LeadMailer#notification_email
 Adding email template for MyProject::OrderMailer#confirmed_notifier
 ```
 
-The generator reads `data/email_templates_data.yml` from your repository and `lib/generators/folio/email_templates/templates/email_templates_data.yml` from folio.
+The rake task reads `data/email_templates_data.yml` from your repository and `lib/generators/folio/email_templates/templates/email_templates_data.yml` from folio.
 
-The generator doesn't overwrite existing records, so you can use it to add new templates as your app grows. As `data/email_templates_data.yml` is read first, you can use it to override folio default templates.
+The rake task doesn't overwrite existing records, so you can use it to add new templates as your app grows (hence the `idp_` - idempotent). As `data/email_templates_data.yml` is read first, you can use it to override folio default templates.
 
 ```
-$ rails g folio:email_templates
+$ rake folio:email_templates:idp_seed
 Skipping existing email template for Devise::Mailer#reset_password_instructions
 Skipping existing email template for Devise::Mailer#invitation_instructions
 Skipping existing email template for Folio::LeadMailer#notification_email
