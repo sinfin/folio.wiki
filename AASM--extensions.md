@@ -1,16 +1,23 @@
-You can add `email_modal: true` option to an AASM event to force a confirmation modal with an option to send an email to the record's `email` attribute.
+* You can add color to a state. This is displayed in console as box before event state
+* You can hide some (automation) events from users using `private: true` option
+* You can add `email_modal: true` option to an AASM event to force a confirmation modal with an option to send an email to the record's `email` attribute.
 
-Example:
+Examples:
 
 ```ruby
 aasm do
   state :submitted, initial: true, color: "red"
   state :processing, color: "yellow"
+  state :registered, color: "orange"
 
   states = MyRecord.aasm.states.map(&:name)
 
   event :process, email_modal: true do
     transitions to: :processing, from: states.without(:processing)
+  end
+
+  event :register, private: true do
+    transitions from :processing, to: :registered
   end
 end
 ```
