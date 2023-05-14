@@ -28,6 +28,13 @@ Requires respective ENV keys in form
    ENV["OMNIAUTH_#{provider_key.to_s.upcase}_CLIENT_SECRET"],
 ```
 
+Do not forget to add
+```
+    == cell('folio/devise/modal')
+    == cell('folio/devise/omniauth/forms')
+```
+to your layout file (to make Omniauth sign in buttons work)
+
 
 
 ## `folio_console_dashboard_redirect`
