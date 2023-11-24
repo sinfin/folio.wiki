@@ -1,4 +1,4 @@
-Folio uses `Folio::Devise::CrossdomainController` concern to enable One user account for many sites. Authentication is done at MASTER site. All SLAVE sites sign in pages are redirected (if needed) to MASTER.
+Folio uses `Folio::Devise::CrossdomainController` concern to enable one user account to use at many sites. Authentication is done at MASTER site. All SLAVE sites sign in pages are redirected (if needed) to MASTER.
 
 That behavior requires `Rails.application.config.folio_crossdomain_devise = true` initializer setting,including `Folio::Devise::CrossdomainController` in authentication controllers and overriding `Folio.site_for_crossdomain_devise`(to return master site)
 
