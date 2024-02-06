@@ -23,7 +23,7 @@ Example use cases:
 + attachment of a message in a private chat
 + invoice PDF linked to order
 
-see test/controllers/folio/console/api/private_attachments_controller_test.rb 
+see `test/controllers/folio/console/api/private_attachments_controller_test.rb`
 or use concern `Folio::HasPrivateAttachments`
   
 ## Folio::SessionAttachment::Base
